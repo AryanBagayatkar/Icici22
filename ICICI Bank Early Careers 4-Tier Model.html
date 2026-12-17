@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ICICI Bank – Early Careers: Ages 22 to 35 | Student Project Model</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --icici-orange: #F37021;
+      --icici-maroon: #8B1E24;
+      --icici-navy: #053C6D;
+      --icici-cream: #FAF8F5;
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(180deg, #faf8f5 0%, #f1ede6 100%);
+      color: var(--icici-navy);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Subtle 3D ascending building perspective */
+    .model-stage {
+      perspective: 1100px;
+    }
+
+    .floor-card {
+      position: relative;
+      transform-origin: center center;
+      transition:
+        transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.3s ease;
+      box-shadow: 0 8px 18px -6px rgba(5, 60, 109, 0.18), 0 4px 0 #053C6D;
+    }
+
+    .floor-card:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 14px 26px -6px rgba(5, 60, 109, 0.24), 0 5px 0 #053C6D;
+    }
+
+    .floor-card.is-selected {
+      transform: translateY(-4px) scale(1.045);
+      box-shadow: 0 18px 34px -8px rgba(243, 112, 33, 0.42), 0 6px 0 #F37021;
+      z-index: 20;
+    }
+
+    .floor-card.is-dimmed {
+      opacity: 0.7;
+    }
+
+    /* Maroon building facade with recessed doorway & blue glass windows */
+    .building-wall {
+      background: linear-gradient(180deg, #8B1E24 0%, #6d161b 100%);
+    }
+
+    .glass-window {
+      background: linear-gradient(135deg, #d8f1ff 0%, #8cd3ff 55%, #48b2f0 100%);
+      border: 1.5px solid #F37021;
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.75);
+    }
+
+    .doorway {
+      background: linear-gradient(180deg, #2a0a0d 0%, #4d1217 100%);
+      border-top: 2px solid #F37021;
+      border-left: 2px solid #b83a41;
+      border-right: 2px solid #b83a41;
+    }
+
+    /* Mobile bottom sheet animations */
+    @keyframes slideUpSheet {
+      from {
+        transform: translateY(100%);
+        opacity: 0.6;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes fadeInPanel {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .sheet-animate {
+      animation: slideUpSheet 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .panel-animate {
+      animation: fadeInPanel 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Safe bottom padding on mobile so sticky controls don't cover content */
+    .mobile-safe-pb {
+      padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    @media (min-width: 1024px) {
+      .mobile-safe-pb {
+        padding-bottom: 2rem;
+      }
+    }
+  </style>
+</head>
+<body class="flex flex-col mobile-safe-pb">
+
+  <!-- Top Brand Header -->
+  <header class="w-full bg-white border-b-4 border-[#F37021] shadow-sm sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3">
+      <!-- Authentic ICICI Bank Inline SVG Logo -->
+      <div class="flex items-center gap-3 min-w-0">
+        <svg viewBox="0 0 210 52" class="h-9 sm:h-11 w-auto shrink-0" role="img" aria-label="ICICI Bank Logo">
+          <!-- Tilted orange-and-maroon oval containing the italic white 'i' -->
+          <g transform="translate(26, 26) rotate(-18)">
+            <ellipse cx="0" cy="0" rx="22" ry="16" fill="#F37021" />
+            <path d="M-21 -1 C-19 -11, -7 -16, 6 -15 C-3 -10, -10 -3, -10 8 C-10 11, -12 13, -15 13 C-19 10, -21 5, -21 -1 Z" fill="#8B1E24" opacity="0.92" />
+            <path d="M1 15 C11 13, 20 6, 21 -3 C16 4, 9 9, 1 11 Z" fill="#8B1E24" opacity="0.35" />
+          </g>
+          <!-- Stylized italic white lowercase 'i' -->
+          <g fill="#FFFFFF">
+            <ellipse cx="29.5" cy="15.5" rx="3.3" ry="3.1" transform="rotate(-12 29.5 15.5)" />
+            <path d="M22.8 23.2 L31.2 21.8 L25.6 38.2 C25.1 39.6 25.9 40.3 27.2 39.8 L26.5 41.9 C22.5 43.3 18.8 41.5 20.1 37.6 L24.1 25.7 L21.9 26.1 Z" />
+          </g>
+          <!-- Bold italic navy blue wordmark -->
+          <text x="56" y="34" font-family="'Inter', Arial, sans-serif" font-size="29" font-weight="900" font-style="italic" letter-spacing="-0.8" fill="#053C6D">
+            ICICI Bank
+          </text>
+        </svg>
+
+        <div class="hidden sm:block border-l border-slate-200 pl-3 min-w-0">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-[#F37021]">
+            Early Careers: Ages 22 to 35
+          </p>
+          <p class="text-sm font-bold text-[#053C6D] truncate">
+            360° Banking &amp; Wallet-Share Journey
+          </p>
+        </div>
+      </div>
+
+      <!-- Desktop Quick Controls -->
+      <div class="hidden lg:flex items-center gap-2 shrink-0">
+        <button
+          id="prevFloorBtnDesktop"
+          type="button"
+          class="min-h-[44px] px-4 rounded-xl border-2 border-[#053C6D] text-[#053C6D] hover:bg-[#053C6D] hover:text-white text-sm font-bold transition cursor-pointer"
+        >
+          ← Prev Floor
+        </button>
+        <button
+          id="nextFloorBtnDesktop"
+          type="button"
+          class="min-h-[44px] px-4 rounded-xl bg-[#F37021] hover:bg-[#d95e14] text-white text-sm font-bold shadow transition cursor-pointer"
+        >
+          Next Floor →
+        </button>
+        <button
+          id="resetViewBtnDesktop"
+          type="button"
+          class="min-h-[44px] px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#053C6D] text-sm font-semibold transition cursor-pointer"
+        >
+          Reset View
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Title Banner -->
+  <div class="sm:hidden bg-[#053C6D] text-white px-4 py-2.5 text-center border-b border-orange-400/40">
+    <p class="text-[11px] font-bold uppercase tracking-wider text-[#F37021]">
+      Early Careers: Ages 22 to 35
+    </p>
+    <p class="text-xs font-semibold text-white">
+      360° Banking &amp; Wallet-Share Journey
+    </p>
+  </div>
+
+  <!-- Collapsible / Tappable 360° Wallet-Share Method Summary Strip -->
+  <section aria-label="360 Wallet-Share Method" class="w-full bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5">
+      <button
+        id="toggleMethodBtn"
+        type="button"
+        aria-expanded="false"
+        class="w-full flex items-center justify-between gap-2 min-h-[44px] text-left cursor-pointer"
+      >
+        <span class="flex items-center gap-2 text-xs sm:text-sm font-extrabold text-[#053C6D]">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#F37021] shrink-0"></span>
+          360° Wallet-Share Method (4 Steps)
+        </span>
+        <span id="toggleMethodIcon" class="text-xs font-bold text-[#F37021] px-2.5 py-1 rounded-full bg-orange-50 border border-orange-200 shrink-0">
+          Show Steps ▼
+        </span>
+      </button>
+
+      <div id="methodStripContent" class="hidden pt-2 pb-1">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2">
+          <button type="button" data-floor-jump="1" class="method-pill min-h-[48px] text-left px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:border-[#F37021] hover:bg-orange-50 transition cursor-pointer">
+            <span class="block text-[10px] font-extrabold text-[#F37021]">AGE 22–24</span>
+            <span class="block text-xs sm:text-sm font-bold text-[#053C6D]">1. Anchor Salary</span>
+          </button>
+          <button type="button" data-floor-jump="2" class="method-pill min-h-[48px] text-left px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:border-[#F37021] hover:bg-orange-50 transition cursor-pointer">
+            <span class="block text-[10px] font-extrabold text-[#F37021]">AGE 25–27</span>
+            <span class="block text-xs sm:text-sm font-bold text-[#053C6D]">2. Drive UPI</span>
+          </button>
+          <button type="button" data-floor-jump="3" class="method-pill min-h-[48px] text-left px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:border-[#F37021] hover:bg-orange-50 transition cursor-pointer">
+            <span class="block text-[10px] font-extrabold text-[#F37021]">AGE 28–31</span>
+            <span class="block text-xs sm:text-sm font-bold text-[#053C6D]">3. Auto-SIP</span>
+          </button>
+          <button type="button" data-floor-jump="4" class="method-pill min-h-[48px] text-left px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:border-[#F37021] hover:bg-orange-50 transition cursor-pointer">
+            <span class="block text-[10px] font-extrabold text-[#F37021]">AGE 32–35</span>
+            <span class="block text-xs sm:text-sm font-bold text-[#053C6D]">4. Complete Protection</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-7">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left / Center: 3D Ascending 4-Tier Building Model -->
+      <section class="lg:col-span-6 w-full flex flex-col items-center">
+        <p class="text-xs sm:text-sm font-semibold text-[#053C6D]/80 mb-3 text-center">
+          Tap any floor below to enlarge it and view our student walkthrough
+        </p>
+
+        <div class="model-stage w-full bg-white rounded-3xl border border-slate-200 shadow-lg p-3.5 sm:p-6">
+          <!-- Top Signboard Header on the 3D Building -->
+          <div class="w-full max-w-md mx-auto bg-white rounded-2xl border-2 border-[#053C6D] shadow-md px-4 py-2.5 text-center mb-3">
+            <div class="flex items-center justify-center">
+              <svg viewBox="0 0 210 52" class="h-8 sm:h-10 w-auto" role="img" aria-label="ICICI Bank Signboard">
+                <g transform="translate(26, 26) rotate(-18)">
+                  <ellipse cx="0" cy="0" rx="22" ry="16" fill="#F37021" />
+                  <path d="M-21 -1 C-19 -11, -7 -16, 6 -15 C-3 -10, -10 -3, -10 8 C-10 11, -12 13, -15 13 C-19 10, -21 5, -21 -1 Z" fill="#8B1E24" opacity="0.92" />
+                  <path d="M1 15 C11 13, 20 6, 21 -3 C16 4, 9 9, 1 11 Z" fill="#8B1E24" opacity="0.35" />
+                </g>
+                <g fill="#FFFFFF">
+                  <ellipse cx="29.5" cy="15.5" rx="3.3" ry="3.1" transform="rotate(-12 29.5 15.5)" />
+                  <path d="M22.8 23.2 L31.2 21.8 L25.6 38.2 C25.1 39.6 25.9 40.3 27.2 39.8 L26.5 41.9 C22.5 43.3 18.8 41.5 20.1 37.6 L24.1 25.7 L21.9 26.1 Z" />
+                </g>
+                <text x="56" y="34" font-family="'Inter', Arial, sans-serif" font-size="29" font-weight="900" font-style="italic" letter-spacing="-0.8" fill="#053C6D">
+                  ICICI Bank
+                </text>
+              </svg>
+            </div>
+            <p class="text-xs sm:text-sm font-extrabold text-[#8B1E24] mt-0.5">
+              Early Careers: Ages 22 to 35
+            </p>
+            <p class="text-[11px] font-semibold text-[#053C6D]">
+              360° Banking &amp; Wallet-Share Journey
+            </p>
+          </div>
+
+          <!-- 4 Ascending Floors Pyramid (Floor 4 Top Narrowest -> Floor 1 Bottom Widest) -->
+          <div class="w-full flex flex-col items-center gap-2.5 sm:gap-3">
+
+            <!-- FLOOR 4 (Top, Narrowest) -->
+            <button
+              type="button"
+              data-floor="4"
+              aria-label="Floor 4: Age 32 to 35 Home and Family"
+              class="floor-card w-[76%] sm:w-[70%] min-h-[76px] text-left rounded-2xl border-2 border-[#053C6D] bg-white overflow-hidden cursor-pointer focus:outline-none focus:ring-4 focus:ring-orange-300"
+            >
+              <div class="bg-[#053C6D] text-white px-2.5 sm:px-3.5 py-1.5 border-b-2 border-[#F37021] flex items-center justify-between gap-1">
+                <span class="text-[10px] sm:text-xs font-extrabold text-[#F37021]">FLOOR 4</span>
+                <span class="text-[11px] sm:text-xs font-bold truncate">Age 32–35: Home &amp; Family</span>
+              </div>
+              <div class="building-wall px-2.5 sm:px-3.5 py-2 flex items-end justify-between gap-2">
+                <div class="flex items-end gap-1.5">
+                  <span class="w-4 h-4 sm:w-5 sm:h-5 rounded-[2px] glass-window"></span>
+                  <span class="w-5 h-6 sm:w-6 sm:h-7 rounded-t-[2px] doorway"></span>
+                  <span class="w-4 h-4 sm:w-5 sm:h-5 rounded-[2px] glass-window"></span>
+                </div>
+                <div class="flex flex-wrap justify-end gap-1">
+                  <span class="px-1.5 py-0.5 rounded bg-white text-[#053C6D] text-[10px] font-bold">Home Loan</span>
+                  <span class="px-1.5 py-0.5 rounded bg-[#F37021] text-white text-[10px] font-bold">Insurance</span>
+                </div>
+              </div>
+            </button>
+
+            <!-- FLOOR 3 -->
+            <button
+              type="button"
+              data-floor="3"
+              aria-label="Floor 3: Age 28 to 31 Career Growth and Goals"
+              class="floor-card w-[84%] sm:w-[80%] min-h-[78px] text-left rounded-2xl border-2 border-[#053C6D] bg-white overflow-hidden cursor-pointer focus:outline-none focus:ring-4 focus:ring-orange-300"
+            >
+              <div class="bg-[#053C6D] text-white px-3 sm:px-4 py-1.5 border-b-2 border-[#F37021] flex items-center justify-between gap-1">
+                <span class="text-[10px] sm:text-xs font-extrabold text-[#F37021]">FLOOR 3</span>
+                <span class="text-[11px] sm:text-xs font-bold truncate">Age 28–31: Career Growth &amp; Goals</span>
+              </div>
+              <div class="building-wall px-3 sm:px-4 py-2 flex items-end justify-between gap-2">
+                <div class="flex items-end gap-1.5">
+                  <span class="w-4 h-4 sm:w-5 sm:h-5 rounded-[2px] glass-window"></span>
+                  <span class="w-5 h-6 sm:w-6 sm:h-7 rounded-t-[2px] doorway"></span>
+                  <span class="w-4 h-4 sm:w-5 sm:h-5 rounded-[2px] glass-window"></span>
+                </div>
+                <div class="flex flex-wrap justify-end gap-1">
+                  <span class="px-1.5 py-0.5 rounded bg-white text-[#053C6D] text-[10px] font-bold">Car Loan</span>
+                  <span class="px-1.5 py-0.5 rounded bg-[#F37021] text-white text-[10px] font-bold">Wealth &amp; MF</span>
+                </div>
+              </div>
+            </button>
+
+            <!-- FLOOR 2 -->
+            <button
+              type="button"
+              data-floor="2"
+              aria-label="Floor 2: Age 25 to 27 Early Career and Credit"
+              class="floor-card w-[92%] sm:w-[90%] min-h-[80px] text-left rounded-2xl border-2 border-[#053C6D] bg-white overflow-hidden cursor-pointer focus:outline-none focus:ring-4 focus:ring-orange-300"
+            >
+              <div class="bg-[#053C6D] text-white px-3 sm:px-4 py-1.5 border-b-2 border-[#F37021] flex items-center justify-between gap-1">
+                <span class="text-[10px] sm:text-xs font-extrabold text-[#F37021]">FLOOR 2</span>
+                <span class="text-[11px] sm:text-xs font-bold truncate">Age 25–27: Early Career &amp; Credit</span>
+              </div>
+              <div class="building-wall px-3 sm:px-4 py-2 flex items-end justify-between gap-2">
+                <div class="flex items-end gap-1.5">
+                  <span class="w-4 h-4 sm:w-5 sm:h-5 rounded-[2px] glass-window"></span>
+                  <span class="w-4 h-4 sm:w-5 sm:h-5 rounded-[2px] glass-window hidden sm:inline-block"></span>
+                  <span class="w-5 h-6 sm:w-6 sm:h-7 rounded-t-[2px] doorway"></span>
+                  <span class="w-4 h-4 sm:w-5 sm:h-5 rounded-[2px] glass-window hidden sm:inline-block"></span>
+                  <span class="w-4 h-4 sm:w-5 sm:h-5 rounded-[2px] glass-window"></span>
+                </div>
+                <div class="flex flex-wrap justify-end gap-1">
+                  <span class="px-1.5 py-0.5 rounded bg-white text-[#053C6D] text-[10px] font-bold">Credit Card</span>
+                  <span class="px-1.5 py-0.5 rounded bg-[#F37021] text-white text-[10px] font-bold">Auto-SIP</span>
+                </div>
+              </div>
+            </button>
+
+            <!-- FLOOR 1 (Bottom, Widest) -->
+            <button
+              type="button"
+              data-floor="1"
+              aria-label="Floor 1: Age 22 to 24 Freshers and First Salary"
+              class="floor-card w-full min-h-[84px] text-left rounded-2xl border-2 border-[#053C6D] bg-white overflow-hidden cursor-pointer focus:outline-none focus:ring-4 focus:ring-orange-300"
+            >
+              <div class="bg-[#053C6D] text-white px-3 sm:px-4 py-1.5 border-b-2 border-[#F37021] flex items-center justify-between gap-1">
+                <span class="text-[10px] sm:text-xs font-extrabold text-[#F37021]">FLOOR 1 • BASE</span>
+                <span class="text-[11px] sm:text-xs font-bold truncate">Age 22–24: Freshers &amp; First Salary</span>
+              </div>
+              <div class="building-wall px-3 sm:px-4 py-2.5 flex items-end justify-between gap-2">
+                <div class="flex items-end gap-1.5">
+                  <span class="w-4 h-4 sm:w-5 sm:h-5 rounded-[2px] glass-window"></span>
+                  <span class="w-4 h-4 sm:w-5 sm:h-5 rounded-[2px] glass-window hidden sm:inline-block"></span>
+                  <span class="w-5 h-6 sm:w-6 sm:h-7 rounded-t-[2px] doorway"></span>
+                  <span class="w-4 h-4 sm:w-5 sm:h-5 rounded-[2px] glass-window hidden sm:inline-block"></span>
+                  <span class="w-4 h-4 sm:w-5 sm:h-5 rounded-[2px] glass-window"></span>
+                </div>
+                <div class="flex flex-wrap justify-end gap-1">
+                  <span class="px-1.5 py-0.5 rounded bg-white text-[#053C6D] text-[10px] font-bold">Salary A/c</span>
+                  <span class="px-1.5 py-0.5 rounded bg-[#F37021] text-white text-[10px] font-bold">iMobile UPI</span>
+                  <span class="px-1.5 py-0.5 rounded bg-amber-100 text-[#053C6D] text-[10px] font-bold">Buffer</span>
+                </div>
+              </div>
+            </button>
+
+          </div>
+
+          <!-- Base Ribbon -->
+          <div class="w-full mt-3.5 rounded-xl bg-gradient-to-r from-[#8B1E24] via-[#F37021] to-[#8B1E24] text-white py-2.5 px-3 text-center border-2 border-[#053C6D] shadow-sm">
+            <p class="text-xs sm:text-sm font-extrabold tracking-wide">
+              Your Financial Partner at Every Stage of Life
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Desktop Right Column: Side-by-Side Detail Panel -->
+      <aside class="hidden lg:block lg:col-span-6 w-full">
+        <div id="desktopDetailPanel" class="bg-white rounded-3xl border border-slate-200 shadow-lg p-7">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Mobile Bottom-Sheet Detail Drawer (Opens when a floor is tapped on mobile/tablet) -->
+  <div id="mobileSheetBackdrop" class="lg:hidden fixed inset-0 bg-slate-900/55 backdrop-blur-[2px] z-40 hidden items-end justify-center">
+    <div id="mobileSheetContent" class="sheet-animate w-full max-w-lg max-h-[82vh] bg-white rounded-t-3xl border-t-4 border-[#F37021] shadow-2xl overflow-y-auto p-5">
+      <!-- Populated dynamically via JS -->
+    </div>
+  </div>
+
+  <!-- Mobile Sticky Thumb-Friendly Navigation Bar -->
+  <nav aria-label="Floor navigation" class="lg:hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur border-t-2 border-slate-200 z-30 px-3 py-2.5 shadow-[0_-4px_16px_rgba(5,60,109,0.08)]">
+    <div class="max-w-lg mx-auto grid grid-cols-3 gap-2">
+      <button
+        id="prevFloorBtnMobile"
+        type="button"
+        class="min-h-[44px] px-2 rounded-xl border-2 border-[#053C6D] text-[#053C6D] active:bg-[#053C6D] active:text-white text-xs sm:text-sm font-bold transition cursor-pointer"
+      >
+        ← Prev Floor
+      </button>
+      <button
+        id="nextFloorBtnMobile"
+        type="button"
+        class="min-h-[44px] px-2 rounded-xl bg-[#F37021] active:bg-[#d95e14] text-white text-xs sm:text-sm font-bold shadow transition cursor-pointer"
+      >
+        Next Floor →
+      </button>
+      <button
+        id="resetViewBtnMobile"
+        type="button"
+        class="min-h-[44px] px-2 rounded-xl bg-slate-100 active:bg-slate-200 text-[#053C6D] text-xs sm:text-sm font-semibold transition cursor-pointer"
+      >
+        Reset View
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    // Student presenter content for all 4 interactive floors
+    const floors = {
+      1: {
+        num: 1,
+        label: "Floor 1 • Bottom",
+        age: "Age 22–24",
+        title: "Freshers & First Salary",
+        persona: "Aarav, 22 — fresh graduate / entry-level trainee earning his first salary.",
+        lifeEventAndMindset:
+          "Graduation and first paycheque. Digital-native, smartphone- and UPI-first, excited about independence, still building money habits.",
+        needsAndPainPoints:
+          "Simple daily payments and a starter safety buffer; low initial savings, impulse spending, zero credit history.",
+        solutions: [
+          "Salary Account",
+          "iMobile Pay & Daily UPI Spend",
+          "Starter Savings / Piggy-Bank Buffer"
+        ],
+        walletShareStory:
+          "Anchoring the first salary inflow and daily UPI habits early makes ICICI Bank the default app before habits form elsewhere.",
+        stepLabel: "1. Anchor Salary"
+      },
+      2: {
+        num: 2,
+        label: "Floor 2",
+        age: "Age 25–27",
+        title: "Early Career & Credit",
+        persona: "Sneha, 26 — early-career analyst/executive living independently in a work city with growing income.",
+        lifeEventAndMindset:
+          "Settling into a full-time role and managing rent, commute, and independent monthly expenses. Career-driven and convenience-seeking.",
+        needsAndPainPoints:
+          "Building creditworthiness and starting disciplined investing; rising living costs and delaying savings.",
+        solutions: [
+          "Entry-Level Credit Card",
+          "Automated SIP & Savings triggered on payday"
+        ],
+        walletShareStory:
+          "Automating SIPs and card spends on payday keeps cash inside the ICICI ecosystem and builds strong relationship stickiness.",
+        stepLabel: "2. Drive UPI"
+      },
+      3: {
+        num: 3,
+        label: "Floor 3",
+        age: "Age 28–31",
+        title: "Career Growth & Goals",
+        persona: "Rohan & Partner, 29–30 — rising young professionals with stronger earning power and clear medium-term goals.",
+        lifeEventAndMindset:
+          "Career promotion, income jump, marriage planning, or a vehicle upgrade. Goal-oriented and looking for consolidated banking.",
+        needsAndPainPoints:
+          "Funding bigger lifestyle goals without derailing wealth creation; risk of lifestyle inflation absorbing extra income.",
+        solutions: [
+          "Car Loan",
+          "Wealth & Mutual Funds"
+        ],
+        walletShareStory:
+          "Cross-selling loans alongside growing investments shifts ICICI Bank from a transactional bank to a primary wealth and credit partner.",
+        stepLabel: "3. Auto-SIP"
+      },
+      4: {
+        num: 4,
+        label: "Floor 4 • Top",
+        age: "Age 32–35",
+        title: "Home & Family",
+        persona: "Meera & Family, 33–35 — established young family with higher household income and long-term responsibilities.",
+        lifeEventAndMindset:
+          "Growing family responsibilities and buying a long-term home. Stability-focused and values one-stop simplicity.",
+        needsAndPainPoints:
+          "Home financing and strong family protection; larger EMI commitments, protection gaps, scattered accounts.",
+        solutions: [
+          "Home Loan",
+          "Health & Term Insurance"
+        ],
+        walletShareStory:
+          "Anchoring high-value, long-tenure products (home loan + insurance) locks in primary banking trust for decades.",
+        stepLabel: "4. Complete Protection"
+      }
+    };
+
+    let activeFloor = null;
+
+    const floorButtons = document.querySelectorAll(".floor-card");
+    const methodPills = document.querySelectorAll(".method-pill");
+    const desktopDetailPanel = document.getElementById("desktopDetailPanel");
+    const mobileSheetBackdrop = document.getElementById("mobileSheetBackdrop");
+    const mobileSheetContent = document.getElementById("mobileSheetContent");
+    const toggleMethodBtn = document.getElementById("toggleMethodBtn");
+    const toggleMethodIcon = document.getElementById("toggleMethodIcon");
+    const methodStripContent = document.getElementById("methodStripContent");
+
+    function buildFloorDetailHTML(data, includeCloseBtn) {
+      const chips = data.solutions
+        .map(
+          (sol) => `
+          <span class="inline-flex items-center px-3 py-1.5 rounded-xl bg-orange-50 text-[#8B1E24] border border-orange-200 text-xs sm:text-sm font-bold">
+            ${sol}
+          </span>`
+        )
+        .join("");
+
+      const closeBtn = includeCloseBtn
+        ? `<button
+            type="button"
+            onclick="resetView()"
+            class="min-h-[44px] px-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#053C6D] text-xs font-extrabold cursor-pointer shrink-0"
+          >
+            ✕ Back to Model
+          </button>`
+        : `<button
+            type="button"
+            onclick="resetView()"
+            class="min-h-[40px] px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#053C6D] text-xs font-bold cursor-pointer shrink-0"
+          >
+            All Floors
+          </button>`;
+
+      return `
+        <div class="panel-animate space-y-4">
+          <div class="flex items-start justify-between gap-3 pb-3 border-b border-slate-200">
+            <div>
+              <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+                <span class="px-2 py-0.5 rounded-md bg-[#053C6D] text-white text-[11px] font-extrabold">${data.label}</span>
+                <span class="px-2 py-0.5 rounded-md bg-orange-100 text-[#8B1E24] text-[11px] font-extrabold">${data.age}</span>
+                <span class="text-[11px] font-bold text-[#F37021]">${data.stepLabel}</span>
+              </div>
+              <h2 class="text-lg sm:text-2xl font-extrabold text-[#053C6D]">
+                ${data.age} | ${data.title}
+              </h2>
+            </div>
+            ${closeBtn}
+          </div>
+
+          <div class="rounded-2xl bg-[#faf8f5] border border-slate-200 p-3.5">
+            <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-[#8B1E24] mb-1">Persona</h3>
+            <p class="text-sm font-semibold text-[#053C6D] leading-relaxed">${data.persona}</p>
+          </div>
+
+          <div class="rounded-2xl bg-[#faf8f5] border border-slate-200 p-3.5">
+            <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-[#8B1E24] mb-1">Life Event &amp; Mindset</h3>
+            <p class="text-sm text-slate-700 leading-relaxed">${data.lifeEventAndMindset}</p>
+          </div>
+
+          <div class="rounded-2xl bg-[#faf8f5] border border-slate-200 p-3.5">
+            <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-[#8B1E24] mb-1">Needs &amp; Pain Points</h3>
+            <p class="text-sm text-slate-700 leading-relaxed">${data.needsAndPainPoints}</p>
+          </div>
+
+          <div class="rounded-2xl bg-white border-2 border-slate-200 p-3.5">
+            <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-[#053C6D] mb-2">360° ICICI Solutions</h3>
+            <div class="flex flex-wrap gap-2">${chips}</div>
+          </div>
+
+          <div class="rounded-2xl bg-[#053C6D] text-white p-4 border-l-4 border-[#F37021]">
+            <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-[#F37021] mb-1">Wallet-Share Story</h3>
+            <p class="text-sm leading-relaxed text-white">${data.walletShareStory}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function buildOverviewHTML() {
+      const rows = [1, 2, 3, 4]
+        .map((n) => {
+          const f = floors[n];
+          return `
+            <button
+              type="button"
+              onclick="selectFloor(${n})"
+              class="w-full text-left rounded-2xl border border-slate-200 hover:border-[#F37021] bg-[#faf8f5] hover:bg-orange-50/50 p-4 transition cursor-pointer"
+            >
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold px-2 py-0.5 rounded bg-[#053C6D] text-white">${f.label}</span>
+                <span class="text-xs font-bold text-[#F37021]">View Story →</span>
+              </div>
+              <h3 class="text-base font-extrabold text-[#053C6D] mt-2">${f.age} | ${f.title}</h3>
+              <p class="text-xs sm:text-sm text-slate-700 mt-1">${f.persona}</p>
+            </button>
+          `;
+        })
+        .join("");
+
+      return `
+        <div class="panel-animate space-y-4">
+          <div class="pb-3 border-b border-slate-200">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-[#F37021]">Student Walkthrough</p>
+            <h2 class="text-2xl font-extrabold text-[#053C6D] mt-0.5">4-Tier Ascending Journey</h2>
+            <p class="text-sm text-slate-600 mt-1">
+              Click any floor on the building model to zoom in and present that stage's persona, solutions, and wallet-share story.
+            </p>
+          </div>
+          <div class="space-y-2.5">${rows}</div>
+        </div>
+      `;
+    }
+
+    function updateUI() {
+      // Update 3D floor highlight & scaling
+      floorButtons.forEach((btn) => {
+        const num = Number(btn.dataset.floor);
+        btn.classList.remove("is-selected", "is-dimmed");
+        if (activeFloor !== null) {
+          btn.classList.add(num === activeFloor ? "is-selected" : "is-dimmed");
+        }
+      });
+
+      // Update Wallet-Share Method strip active pill
+      methodPills.forEach((pill) => {
+        const num = Number(pill.dataset.floorJump);
+        if (num === activeFloor) {
+          pill.classList.add("ring-2", "ring-[#F37021]", "bg-orange-50", "border-[#F37021]");
+        } else {
+          pill.classList.remove("ring-2", "ring-[#F37021]", "bg-orange-50", "border-[#F37021]");
+        }
+      });
+
+      // Render desktop panel
+      if (activeFloor === null) {
+        desktopDetailPanel.innerHTML = buildOverviewHTML();
+        mobileSheetBackdrop.classList.add("hidden");
+        mobileSheetBackdrop.classList.remove("flex");
+      } else {
+        const data = floors[activeFloor];
+        desktopDetailPanel.innerHTML = buildFloorDetailHTML(data, false);
+
+        // Open mobile bottom sheet on viewports < 1024px
+        if (window.innerWidth < 1024) {
+          mobileSheetContent.innerHTML = buildFloorDetailHTML(data, true);
+          mobileSheetBackdrop.classList.remove("hidden");
+          mobileSheetBackdrop.classList.add("flex");
+        }
+      }
+    }
+
+    function selectFloor(num) {
+      activeFloor = activeFloor === num ? null : num;
+      updateUI();
+    }
+
+    function stepFloor(delta) {
+      if (activeFloor === null) {
+        activeFloor = delta > 0 ? 1 : 4;
+      } else {
+        activeFloor = ((activeFloor - 1 + delta + 4) % 4) + 1;
+      }
+      updateUI();
+    }
+
+    function resetView() {
+      activeFloor = null;
+      updateUI();
+    }
+
+    // Bind floor buttons
+    floorButtons.forEach((btn) => {
+      btn.addEventListener("click", () => selectFloor(Number(btn.dataset.floor)));
+    });
+
+    // Bind Wallet-Share step pills
+    methodPills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        activeFloor = Number(pill.dataset.floorJump);
+        updateUI();
+      });
+    });
+
+    // Toggle collapsible Wallet-Share strip
+    toggleMethodBtn.addEventListener("click", () => {
+      const isHidden = methodStripContent.classList.toggle("hidden");
+      toggleMethodBtn.setAttribute("aria-expanded", String(!isHidden));
+      toggleMethodIcon.textContent = isHidden ? "Show Steps ▼" : "Hide Steps ▲";
+    });
+
+    // Close mobile bottom sheet on backdrop tap
+    mobileSheetBackdrop.addEventListener("click", (e) => {
+      if (e.target === mobileSheetBackdrop) {
+        resetView();
+      }
+    });
+
+    // Desktop & Mobile Navigation Controls
+    document.getElementById("prevFloorBtnDesktop").addEventListener("click", () => stepFloor(-1));
+    document.getElementById("nextFloorBtnDesktop").addEventListener("click", () => stepFloor(1));
+    document.getElementById("resetViewBtnDesktop").addEventListener("click", resetView);
+
+    document.getElementById("prevFloorBtnMobile").addEventListener("click", () => stepFloor(-1));
+    document.getElementById("nextFloorBtnMobile").addEventListener("click", () => stepFloor(1));
+    document.getElementById("resetViewBtnMobile").addEventListener("click", resetView);
+
+    // Keep sheet state consistent when resizing across desktop/mobile breakpoint
+    window.addEventListener("resize", () => {
+      if (window.innerWidth >= 1024) {
+        mobileSheetBackdrop.classList.add("hidden");
+        mobileSheetBackdrop.classList.remove("flex");
+      } else if (activeFloor !== null) {
+        mobileSheetContent.innerHTML = buildFloorDetailHTML(floors[activeFloor], true);
+        mobileSheetBackdrop.classList.remove("hidden");
+        mobileSheetBackdrop.classList.add("flex");
+      }
+    });
+
+    // Initial render
+    updateUI();
+  </script>
+</body>
+</html>
